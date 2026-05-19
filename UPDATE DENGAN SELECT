@@ -1,0 +1,4 @@
+ update PO_PO_HEADER as a join
+      (select * from PO_PO_HEADER WHERE OST_AMT = 0 AND DATE(TGL) BETWEEN '2014-08-19' and '2014-09-02') as b on
+      a.NOBUKTI = b.NOBUKTI 
+set a.OST_AMT = b.TTL_DOKUMEN, a.STATUS_FL = 0

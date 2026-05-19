@@ -1,0 +1,1049 @@
+                              +-----------------+
+                              |   Stack Trace   |
+                              +-----------------+
+
+Current thread: AWT-EventQueue-0
+java.lang.NullPointerException
+	at com.sybase.resultSetTable.ScrollableResultSet.getValueAt(ScrollableResultSet.java:1470)
+	at com.sybase.resultSetTable.ResultSetTableModel.getValueAt(ResultSetTableModel.java:483)
+	at javax.swing.JTable.getValueAt(Unknown Source)
+	at javax.swing.JTable.prepareRenderer(Unknown Source)
+	at javax.swing.plaf.basic.BasicTableUI.paintCell(Unknown Source)
+	at javax.swing.plaf.basic.BasicTableUI.paintCells(Unknown Source)
+	at javax.swing.plaf.basic.BasicTableUI.paint(Unknown Source)
+	at javax.swing.plaf.ComponentUI.update(Unknown Source)
+	at com.sybase.util.SybTableUI.update(SybTableUI.java)
+	at javax.swing.JComponent.paintComponent(Unknown Source)
+	at javax.swing.JComponent.paint(Unknown Source)
+	at javax.swing.JViewport.paintViewDoubleBuffered(Unknown Source)
+	at javax.swing.JViewport.paintView(Unknown Source)
+	at javax.swing.JViewport.windowBlitPaint(Unknown Source)
+	at javax.swing.JViewport.setViewPosition(Unknown Source)
+	at javax.swing.plaf.basic.BasicScrollPaneUI$VSBChangeListener.stateChanged(Unknown Source)
+	at javax.swing.DefaultBoundedRangeModel.fireStateChanged(Unknown Source)
+	at javax.swing.DefaultBoundedRangeModel.setRangeProperties(Unknown Source)
+	at javax.swing.DefaultBoundedRangeModel.setValue(Unknown Source)
+	at javax.swing.JScrollBar.setValue(Unknown Source)
+	at javax.swing.plaf.basic.BasicScrollBarUI$TrackListener.setValueFrom(Unknown Source)
+	at javax.swing.plaf.basic.BasicScrollBarUI$TrackListener.mouseDragged(Unknown Source)
+	at java.awt.Component.processMouseMotionEvent(Unknown Source)
+	at javax.swing.JComponent.processMouseMotionEvent(Unknown Source)
+	at java.awt.Component.processEvent(Unknown Source)
+	at java.awt.Container.processEvent(Unknown Source)
+	at java.awt.Component.dispatchEventImpl(Unknown Source)
+	at java.awt.Container.dispatchEventImpl(Unknown Source)
+	at java.awt.Component.dispatchEvent(Unknown Source)
+	at java.awt.LightweightDispatcher.retargetMouseEvent(Unknown Source)
+	at java.awt.LightweightDispatcher.processMouseEvent(Unknown Source)
+	at java.awt.LightweightDispatcher.dispatchEvent(Unknown Source)
+	at java.awt.Container.dispatchEventImpl(Unknown Source)
+	at java.awt.Window.dispatchEventImpl(Unknown Source)
+	at java.awt.Component.dispatchEvent(Unknown Source)
+	at java.awt.EventQueue.dispatchEvent(Unknown Source)
+	at java.awt.EventDispatchThread.pumpOneEventForHierarchy(Unknown Source)
+	at java.awt.EventDispatchThread.pumpEventsForHierarchy(Unknown Source)
+	at java.awt.EventDispatchThread.pumpEvents(Unknown Source)
+	at java.awt.EventDispatchThread.pumpEvents(Unknown Source)
+	at java.awt.EventDispatchThread.run(Unknown Source)
+
+
+
+                                  +----------+
+                                  |   ISQL   |
+                                  +----------+
+
+Mon Oct 21 08:44:28 GMT 2013
+ISQL version = 9.0.2, Build 2451
+CommandLineOptions
+  Full command line: -locale en
+  ConnectionInfo: <JDBCDRIVER>=ianywhere.ml.jdbcodbc.IDriver
+  Command tail: (none)
+  Initial SQL statement: (none)
+  Execute initial SQL statement: No
+  Use GUI: Yes
+  Quiet mode is: Off
+  Syntax check mode is: Off
+  Default database type: ASA
+
+ConnectionInfo for active connection: DSN=SPV_TGR;UID=dba;PWD=***;<JDBCDRIVER>=ianywhere.ml.jdbcodbc.IDriver
+Connection name: tgr_2011 (DBA) on spv_tgr
+Last executed SQL statement: select a.PrdID KODE_PRODUKSI,CONVERT(CHAR(20), a.PrdDate, 105)TANGGAL,e.shiftNM SHIFT,a.OperatorID NIK,f.nama_karyawan NAMA_KARYAWAN,g.workstnm WORKSTATION,h.NM_PRO PRODUK,c.NG,c.OK,(c.NG+c.OK)QTY 
+from tbproduction a
+join tbproductiondet b on a.prdid = b.prdid
+join tbproductionrslt c on b.pid1 = c.pid1
+left join tbproductiontm d on a.prdid = d.prdid 
+join tbshift e on a.shiftid = e.shiftid
+join tbkaryawan f on d.nik = f.nik
+left join tbworkstation g on a.workstid = g.workstid
+left join im_product h on c.KD_PRO = h.KD_PRO
+--where d.NIK is null
+order by a.prdid, a.prddate
+Currently executing statements: (none)
+
+Current parser state:
+  Reading from command tail
+  Current token: "prddate", kind=135
+  Current token location: Line 11, column 21
+
+
+                               +---------------+
+                               |   Classpath   |
+                               +---------------+
+
+C:\Program Files\Sybase\SQL Anywhere 9\java\isql.jar
+    Timestamp=2004-10-19 13:54:54.0
+    Length=986359
+
+C:\Program Files\Sybase\Shared\jConnect-5_5\classes\jconn2.jar
+    Timestamp=2001-08-10 05:40:52.0
+    Length=847267
+
+C:\Program Files\Sybase\SQL Anywhere 9\java\jlogon.jar
+    Timestamp=2004-10-19 13:51:20.0
+    Length=175027
+
+C:\Program Files\Sybase\SQL Anywhere 9\java\jodbc.jar
+    Timestamp=2004-10-19 10:45:20.0
+    Length=167269
+
+C:\Program Files\Sybase\Shared\java\SCEditor142.jar
+    Timestamp=2004-10-13 07:58:36.0
+    Length=344763
+
+C:\Program Files\Sybase\Shared\java\JComponents142.jar
+    Timestamp=2004-10-19 13:51:46.0
+    Length=820465
+
+C:\Program Files\Sybase\Shared\java\jsyblib142.jar
+    Timestamp=2004-10-13 07:55:20.0
+    Length=264627
+
+C:\Program Files\Sybase\Shared\Sun\JavaHelp-1_1\jh.jar
+    Timestamp=2002-06-24 04:36:00.0
+    Length=347246
+
+C:\Program Files\Sybase\Shared\java\HelpManager11.jar
+    Timestamp=2004-10-13 07:56:12.0
+    Length=56457
+
+C:\Program Files\Sybase\SQL Anywhere 9\java\xerces.jar
+    Timestamp=2004-09-10 06:36:48.0
+    Length=854256
+
+C:\Program Files\Sybase\SQL Anywhere 9\java\xml4j.jar
+    Timestamp=2004-09-10 06:36:48.0
+    Length=10645
+
+
+
+                                +-------------+
+                                |   Java VM   |
+                                +-------------+
+
+Total memory: 9617408
+Free memory: 231640
+System properties:
+    SybaseCentralEditor.Editor.dividerLocation=100
+    SybaseCentralEditor.Editor.dragAndDropEditing=true
+    SybaseCentralEditor.Editor.horizontalScrollBar=true
+    SybaseCentralEditor.Editor.keepTabs=false
+    SybaseCentralEditor.Editor.smartIndentClosingBrace=false
+    SybaseCentralEditor.Editor.smartIndentOpenBrace=false
+    SybaseCentralEditor.Editor.verticalScrollBar=true
+    SybaseCentralEditor.FindInFiles.folder=
+    SybaseCentralEditor.FindInFiles.lookInSubfolders=false
+    SybaseCentralEditor.FindInFiles.matchCase=false
+    SybaseCentralEditor.FindInFiles.matchWholeWord=false
+    SybaseCentralEditor.FindInFiles.outputToPane2=false
+    SybaseCentralEditor.FindInFiles.type=
+    SybaseCentralEditor.FindInFiles.what=
+    SybaseCentralEditor.Format.breakPointMargin.background=-2830136
+    SybaseCentralEditor.Format.breakPointMargin.foreground=-16777216
+    SybaseCentralEditor.Format.caretColor=-16777216
+    SybaseCentralEditor.Format.comment.background=-1
+    SybaseCentralEditor.Format.comment.foreground=-16731648
+    SybaseCentralEditor.Format.comment.style=0
+    SybaseCentralEditor.Format.font=Monospaced
+    SybaseCentralEditor.Format.fontSize=9
+    SybaseCentralEditor.Format.formalComment.background=-1
+    SybaseCentralEditor.Format.formalComment.foreground=-65281
+    SybaseCentralEditor.Format.formalComment.style=0
+    SybaseCentralEditor.Format.htmlAttributeName.background=-1
+    SybaseCentralEditor.Format.htmlAttributeName.foreground=-16711936
+    SybaseCentralEditor.Format.htmlAttributeName.style=0
+    SybaseCentralEditor.Format.htmlAttributeValue.background=-1
+    SybaseCentralEditor.Format.htmlAttributeValue.foreground=-65536
+    SybaseCentralEditor.Format.htmlAttributeValue.style=0
+    SybaseCentralEditor.Format.htmlComment.background=-16711936
+    SybaseCentralEditor.Format.htmlComment.foreground=-1
+    SybaseCentralEditor.Format.htmlComment.style=0
+    SybaseCentralEditor.Format.htmlElementName.background=-1
+    SybaseCentralEditor.Format.htmlElementName.foreground=-16776961
+    SybaseCentralEditor.Format.htmlElementName.style=0
+    SybaseCentralEditor.Format.htmlOperator.background=-1
+    SybaseCentralEditor.Format.htmlOperator.foreground=-14336
+    SybaseCentralEditor.Format.htmlOperator.style=0
+    SybaseCentralEditor.Format.htmlTagDelimiter.background=-1
+    SybaseCentralEditor.Format.htmlTagDelimiter.foreground=-12566464
+    SybaseCentralEditor.Format.htmlTagDelimiter.style=0
+    SybaseCentralEditor.Format.keywords.background=-1
+    SybaseCentralEditor.Format.keywords.foreground=-16776961
+    SybaseCentralEditor.Format.keywords.style=0
+    SybaseCentralEditor.Format.number.background=-1
+    SybaseCentralEditor.Format.number.foreground=-16776961
+    SybaseCentralEditor.Format.number.style=0
+    SybaseCentralEditor.Format.openString.background=-65536
+    SybaseCentralEditor.Format.openString.foreground=-1
+    SybaseCentralEditor.Format.openString.style=0
+    SybaseCentralEditor.Format.operators.background=-1
+    SybaseCentralEditor.Format.operators.foreground=-16777216
+    SybaseCentralEditor.Format.operators.style=0
+    SybaseCentralEditor.Format.printFontSize=9
+    SybaseCentralEditor.Format.printFooter=
+    SybaseCentralEditor.Format.printHeader=
+    SybaseCentralEditor.Format.punctuation.background=-1
+    SybaseCentralEditor.Format.punctuation.foreground=-16777216
+    SybaseCentralEditor.Format.punctuation.style=0
+    SybaseCentralEditor.Format.string.background=-1
+    SybaseCentralEditor.Format.string.foreground=-65536
+    SybaseCentralEditor.Format.string.style=0
+    SybaseCentralEditor.Format.text.background=-1
+    SybaseCentralEditor.Format.text.foreground=-16777216
+    SybaseCentralEditor.Format.text.style=0
+    SybaseCentralEditor.Format.textSelection.background=-16112534
+    SybaseCentralEditor.Format.textSelection.foreground=-1
+    SybaseCentralEditor.Frame.height=400
+    SybaseCentralEditor.Frame.width=450
+    SybaseCentralEditor.Frame.x=0
+    SybaseCentralEditor.Frame.y=0
+    SybaseCentralEditor.Tabs.autoIndent=0
+    SybaseCentralEditor.Tabs.indentSize=4
+    SybaseCentralEditor.Tabs.tabSize=8
+    asa.location=C:\PROGRA~1\Sybase\SQLANY~1\
+    awt.toolkit=sun.awt.windows.WToolkit
+    file.encoding=Cp1252
+    file.encoding.pkg=sun.io
+    file.separator=\
+    isql.commandShell="C:\Windows\system32\cmd.exe /c"
+    isql.helpFolder=C:\PROGRA~1\Sybase\SQLANY~1\java
+    java.awt.graphicsenv=sun.awt.Win32GraphicsEnvironment
+    java.awt.printerjob=sun.awt.windows.WPrinterJob
+    java.class.path=C:\PROGRA~1\Sybase\SQLANY~1\win32\..\java\isql.jar;C:\PROGRA~1\Sybase\Shared\JCONNE~1\classes\jconn2.jar;C:\PROGRA~1\Sybase\SQLANY~1\win32\..\java\jlogon.jar;C:\PROGRA~1\Sybase\SQLANY~1\win32\..\java\jodbc.jar;C:\PROGRA~1\Sybase\Shared\java\SCEDIT~1.JAR;C:\PROGRA~1\Sybase\Shared\java\JCOMPO~1.JAR;C:\PROGRA~1\Sybase\Shared\java\JSYBLI~1.JAR;C:\PROGRA~1\Sybase\Shared\sun\JAVAHE~1\jh.jar;C:\PROGRA~1\Sybase\Shared\java\HELPMA~1.JAR;C:\PROGRA~1\Sybase\SQLANY~1\win32\..\java\xerces.jar;C:\PROGRA~1\Sybase\SQLANY~1\win32\..\java\xml4j.jar;
+    java.class.version=48.0
+    java.endorsed.dirs=C:\Program Files\Sybase\Shared\sun\jre142\lib\endorsed
+    java.ext.dirs=C:\Program Files\Sybase\Shared\sun\jre142\lib\ext
+    java.home=C:\Program Files\Sybase\Shared\sun\jre142
+    java.io.tmpdir=C:\Users\ADMINI~1\AppData\Local\Temp\
+    java.library.path=C:\Program Files\Sybase\SQL Anywhere 9\win32;.;C:\Windows\system32;C:\Windows;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\Sybase\SQL Anywhere 9\win32;C:\Program Files\Sybase\Shared\win32;C:\Program Files\Sybase\SQL Anywhere 9\drivers;C:\Program Files\Sybase\Shared\Sybase Central 4.3\win32;C:\Program Files\Sybase\SQL Anywhere 8\win32;C:\Program Files\Sybase\Shared\Sybase Central 4.1;C:\Program Files\Sybase\PowerDynamo\win32;C:\Program Files\Microsoft SQL Server\100\Tools\Binn\;C:\Program Files\Microsoft SQL Server\100\DTS\Binn\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft ASP.NET\ASP.NET Web Pages\v1.0\;C:\Program Files\Microsoft SQL Server\110\Tools\Binn\;C:\Program Files\Common Files\Adobe\AGL;C:\Program Files\IDM Computer Solutions\UltraEdit\
+    java.runtime.name=Java(TM) 2 Runtime Environment, Standard Edition
+    java.runtime.version=1.4.2_02-b03
+    java.specification.name=Java Platform API Specification
+    java.specification.vendor=Sun Microsystems Inc.
+    java.specification.version=1.4
+    java.util.prefs.PreferencesFactory=java.util.prefs.WindowsPreferencesFactory
+    java.vendor=Sun Microsystems Inc.
+    java.vendor.url=http://java.sun.com/
+    java.vendor.url.bug=http://java.sun.com/cgi-bin/bugreport.cgi
+    java.version=1.4.2_02
+    java.vm.info=mixed mode
+    java.vm.name=Java HotSpot(TM) Client VM
+    java.vm.specification.name=Java Virtual Machine Specification
+    java.vm.specification.vendor=Sun Microsystems Inc.
+    java.vm.specification.version=1.0
+    java.vm.vendor=Sun Microsystems Inc.
+    java.vm.version=1.4.2_02-b03
+    line.separator=
+
+    os.arch=x86
+    os.name=Windows NT (unknown)
+    os.version=6.1
+    path=C:\PROGRA~1\Sybase\SQLANY~1\win32;C:\PROGRA~1\Sybase\Shared\sun\jre142\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WINDOW~1\v1.0\;C:\PROGRA~1\Sybase\SQLANY~1\win32;C:\PROGRA~1\Sybase\Shared\win32;C:\PROGRA~1\Sybase\SQLANY~1\drivers;C:\PROGRA~1\Sybase\Shared\SYBASE~1.3\win32;C:\PROGRA~1\Sybase\SQLANY~2\win32;C:\PROGRA~1\Sybase\Shared\SYBASE~1.1;C:\PROGRA~1\Sybase\POWERD~1\win32;C:\PROGRA~1\MI3EDC~1\100\Tools\Binn\;C:\PROGRA~1\MI3EDC~1\100\DTS\Binn\;C:\PROGRA~1\MIE74D~1\WEBPLA~1\;C:\PROGRA~1\MICROS~2.NET\ASP~2.NET\v1.0\;C:\PROGRA~1\MI3EDC~1\110\Tools\Binn\;C:\PROGRA~1\COMMON~1\Adobe\AGL;C:\PROGRA~1\IDMCOM~1\ULTRAE~1\
+    path.separator=;
+    sqlpath=
+    sun.arch.data.model=32
+    sun.awt.exception.handler=com.sybase.util.ExceptionHandler
+    sun.boot.class.path=C:\Program Files\Sybase\Shared\sun\jre142\lib\rt.jar;C:\Program Files\Sybase\Shared\sun\jre142\lib\i18n.jar;C:\Program Files\Sybase\Shared\sun\jre142\lib\sunrsasign.jar;C:\Program Files\Sybase\Shared\sun\jre142\lib\jsse.jar;C:\Program Files\Sybase\Shared\sun\jre142\lib\jce.jar;C:\Program Files\Sybase\Shared\sun\jre142\lib\charsets.jar;C:\Program Files\Sybase\Shared\sun\jre142\classes
+    sun.boot.library.path=C:\Program Files\Sybase\Shared\sun\jre142\bin
+    sun.cpu.endian=little
+    sun.cpu.isalist=pentium i486 i386
+    sun.io.unicode.encoding=UnicodeLittle
+    sun.java2d.d3d=false
+    sun.java2d.fontpath=
+    sun.java2d.noddraw=true
+    sun.os.patch.level=Service Pack 1
+    sybase.jsyblib.dll.location=C:\PROGRA~1\Sybase\Shared\win32\
+    user.country=US
+    user.dir=C:\Windows\system32
+    user.home=C:\Users\Administrator
+    user.language=en
+    user.name=Administrator
+    user.timezone=GMT
+    user.variant=
+
+
+                             +-------------------+
+                             |   Java Packages   |
+                             +-------------------+
+
+Package: com.sun.java.swing
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: com.sun.java.swing.plaf.windows
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: com.sun.java.swing.plaf.windows.resources
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: com.sun.swing.internal.plaf.basic.resources
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: com.sybase.asa.QueryEditor
+    Implementation title: JComponents Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 142
+    Specification title: JComponents Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 142
+
+Package: com.sybase.asa.common
+    Implementation title: JComponents Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 142
+    Specification title: JComponents Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 142
+
+Package: com.sybase.asa.logon
+    Implementation title: JDBC Connection Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 9.0.2
+    Specification title: JDBC Connection Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 9.0.2
+
+Package: com.sybase.asa.planview
+    Implementation title: Interactive SQL
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 9.0.2
+    Specification title: Interactive SQL
+    Specification vendor: Sybase, Inc.
+    Specification version: 9.0.2
+
+Package: com.sybase.ase.logon
+    Implementation title: JDBC Connection Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 9.0.2
+    Specification title: JDBC Connection Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 9.0.2
+
+Package: com.sybase.central.editor
+    Implementation title: Sybase Central Editor
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 4.3.0.2197
+    Specification title: Sybase Central Editor
+    Specification vendor: Sybase, Inc.
+    Specification version: 4.3.0.2197
+
+Package: com.sybase.customization
+    Implementation title: Application-Independent Java Utility Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: null
+    Specification title: Application-Independent Java Utility Library
+    Specification vendor: Sybase, Inc.
+    Specification version: null
+
+Package: com.sybase.helpManager
+    Implementation title: HelpManager classes
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 11
+    Specification title: HelpManager classes
+    Specification vendor: Sybase, Inc.
+    Specification version: 11
+
+Package: com.sybase.jdbcx
+    Implementation title: "com.sybase.jdbcx" 
+    Implementation vendor: "Sybase, Inc."
+    Implementation version: "Build (25051)"
+    Specification title: "jConnect for JDBC 2.0" 
+    Specification vendor: "Sybase, Inc."
+    Specification version: "5.5"
+
+Package: com.sybase.resultSetTable
+    Implementation title: JComponents Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 142
+    Specification title: JComponents Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 142
+
+Package: com.sybase.util
+    Implementation title: Application-Independent Java Utility Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: null
+    Specification title: Application-Independent Java Utility Library
+    Specification vendor: Sybase, Inc.
+    Specification version: null
+
+Package: com.sybase.util.win32
+    Implementation title: Application-Independent Java Utility Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: null
+    Specification title: Application-Independent Java Utility Library
+    Specification vendor: Sybase, Inc.
+    Specification version: null
+
+Package: ianywhere.ml.jdbcodbc
+    Implementation title: null
+    Implementation vendor: null
+    Implementation version: null
+    Specification title: null
+    Specification vendor: null
+    Specification version: null
+
+Package: ianywhere.updateService
+    Implementation title: JComponents Library
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 142
+    Specification title: JComponents Library
+    Specification vendor: Sybase, Inc.
+    Specification version: 142
+
+Package: java.applet
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.color
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.datatransfer
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.dnd
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.dnd.peer
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.event
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.font
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.geom
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.im
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.im.spi
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.image
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.peer
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.awt.print
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.beans
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.io
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.lang
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.lang.ref
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.lang.reflect
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.math
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.net
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.nio
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.nio.charset
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.nio.charset.spi
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.rmi
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.security
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.security.cert
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.sql
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.text
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.util
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.util.jar
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.util.prefs
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.util.regex
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: java.util.zip
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.accessibility
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.border
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.event
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.filechooser
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.plaf
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.plaf.basic
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.table
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.text
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.text.html
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.tree
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: javax.swing.undo
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.color
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.datatransfer
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.dnd
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.font
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.im
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.image
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.resources
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.shell
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.awt.windows
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.dc.path
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.dc.pr
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.io
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.java2d
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.java2d.loops
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.java2d.pipe
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.misc
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.net
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.net.spi.nameservice
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.net.www
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.net.www.protocol.file
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.net.www.protocol.jar
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.nio.cs
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.nio.cs.ext
+    Implementation title: null
+    Implementation vendor: null
+    Implementation version: null
+    Specification title: null
+    Specification vendor: null
+    Specification version: null
+
+Package: sun.reflect
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.security.action
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.security.provider
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.security.util
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.text.resources
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sun.util.calendar
+    Implementation title: Java Runtime Environment
+    Implementation vendor: Sun Microsystems, Inc.
+    Implementation version: 1.4.2_02
+    Specification title: Java Platform API Specification
+    Specification vendor: Sun Microsystems, Inc.
+    Specification version: 1.4
+
+Package: sybase.isql
+    Implementation title: Interactive SQL
+    Implementation vendor: Sybase, Inc.
+    Implementation version: 9.0.2
+    Specification title: Interactive SQL
+    Specification vendor: Sybase, Inc.
+    Specification version: 9.0.2
+
+
+

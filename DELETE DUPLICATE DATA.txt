@@ -1,0 +1,10 @@
+-- ========= DELETE DUPLICATE DATA ========= --
+
+DELETE FROM TBCYCLETM
+WHERE PID IN (
+  SELECT ROWID, * FROM (
+    SELECT (PID) ROWID, ROW_NUMBER() OVER(PARTITION BY workstid,KD_PRO ORDER BY workstid,KD_PRO) rownum, *
+    FROM TBCYCLETM 
+  ) sub
+  WHERE rownum > 1 
+)

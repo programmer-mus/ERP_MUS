@@ -1,0 +1,286 @@
+Step by step Purchase instalation
+
+
+9. Tambah field PID, KD_LOKASI & OST_QTY di ( PO_PR_DETAIL, PO_RFQ_DETAIL, PO_PO_DETAIL )
+
+PO_PR_DETAIL : Tambah field DEPT
+
+PO_PR_HEADER : Ganti field DEPT_ID
+
+12.	Edit field PID : PKey dan Uniqe ( PO_PR_DETAIL, PO_RFQ_DETAIL, PO_PO_DETAIL )
+
+- Store Procedure
+
+sp_co_list
+spGroupPurch
+spRFQView
+spKDPROView
+spKDPROViewPrice
+
+
+
+
+6. 	// ====== UPDATE PID DI PO_PR_DETAIL ====
+	  UPDATE PO_PR_DETAIL a JOIN
+	  (SELECT PID=NOBUKTI+ right('0000' + convert(varchar(4), NOLINE),4), NOBUKTI, NOLINE FROM PO_PR_DETAIL 
+	  GROUP BY NOBUKTI, NOLINE) b ON b.NOBUKTI = a.NOBUKTI AND b.NOLINE = a.NOLINE
+	  SET a.PID = b.PID
+
+	  // ====== UPDATE PID DI PO_RFQ_DETAIL ====
+	  UPDATE PO_RFQ_DETAIL a JOIN
+	  (SELECT PID=NOBUKTI+ right('0000' + convert(varchar(4), NOLINE),4), NOBUKTI, NOLINE FROM PO_RFQ_DETAIL 
+	  GROUP BY NOBUKTI, NOLINE) b ON b.NOBUKTI = a.NOBUKTI AND b.NOLINE = a.NOLINE
+	  SET a.PID = b.PID
+
+	  // ====== UPDATE PID DI PO_PO_DETAIL ====
+	  UPDATE PO_PO_DETAIL a JOIN
+	  (SELECT PID=NOBUKTI+ right('0000' + convert(varchar(4), NOLINE),4), NOBUKTI, NOLINE FROM PO_PO_DETAIL 
+	  GROUP BY NOBUKTI, NOLINE) b ON b.NOBUKTI = a.NOBUKTI AND b.NOLINE = a.NOLINE
+	  SET a.PID = b.PID
+
+8.  Tambah field KD_LOKASI & ID_USER di ( PO_PR_HEADER, PO_RFQ_HEADER, PO_PO_HEADER, IM_REQ_HEADER )
+
+		// ====== UPDATE KD_LOKASI DI HEADER & DETAIL PR CONFRIM ====
+	  UPDATE PO_PR_HEADER SET KD_LOKASI = 'TGR', DEPT_ID = '200200'
+	  UPDATE PO_PR_DETAIL SET KD_LOKASI = 'TGR'
+
+		// ====== UPDATE KD_LOKASI DI HEADER & DETAIL RFQ ====
+	  UPDATE PO_RFQ_HEADER SET KD_LOKASI = 'TGR'
+	  UPDATE PO_RFQ_DETAIL SET KD_LOKASI = 'TGR'
+
+ 	  // ====== UPDATE KD_LOKASI DI HEADER & DETAIL PO ====
+	  UPDATE PO_PO_HEADER SET KD_LOKASI = 'TGR'
+	  UPDATE PO_PO_DETAIL SET KD_LOKASI = 'TGR'
+	  
+
+
+10.  Edit field NOBUKTI : uniqe ( PO_PR_HEADER, PO_RFQ_HEADER, PO_PO_HEADER, IM_REQ_HEADER )
+		 Edit PO_PR_HEADER field DEPT bisa NULL (di ceklist)
+
+
+11. // ============= UPDATE QTY_OST PO_PR_DETAIL =======================
+a)	  UPDATE PO_PR_DETAIL a JOIN
+		  (select distinct a.NOBUKTI, 
+				b.NOLINE, 
+				b.KD_PRO, 
+				QTY_PR=b.QTY, 
+				QTY_RFQ=d.QTY, 
+				case when d.QTY is null then b.QTY 
+				when b.QTY - d.QTY < 0 then 0 
+				else b.QTY - d.QTY end TOT_QTY 
+				from PO_PR_HEADER a JOIN
+				PO_PR_DETAIL b ON a.NOBUKTI = b.NOBUKTI LEFT JOIN
+				PO_RFQ_HEADER c ON a.NOBUKTI = c.REFF_PR LEFT JOIN 
+				PO_RFQ_DETAIL d ON c.NOBUKTI = d.NOBUKTI AND b.KD_PRO = d.KD_PRO AND b.NOLINE = d.NOLINE
+				where a.status = 'O') b ON b.NOBUKTI = a.NOBUKTI AND b.NOLINE = a.NOLINE
+		  SET a.QTY_OST = b.TOT_QTY
+
+    // ============= UPDATE QTY_OST PO_RFQ_DETAIL =======================
+b)		UPDATE PO_RFQ_DETAIL a JOIN
+			(select distinct a.NOBUKTI, 
+				b.NOLINE, 
+				b.KD_PRO, 
+				QTY_RFQ=b.QTY, 
+				QTY_PO=d.QTY, 
+				case when d.QTY is null then b.QTY 
+				when b.QTY - d.QTY < 0 then 0 
+				else b.QTY - d.QTY end TOT_QTY 
+				from PO_RFQ_HEADER a JOIN
+				PO_RFQ_DETAIL b ON a.NOBUKTI = b.NOBUKTI LEFT JOIN
+				PO_PO_HEADER c ON a.NOBUKTI = c.REFF_RFQ LEFT JOIN 
+				PO_PO_DETAIL d ON c.NOBUKTI = d.NOBUKTI AND b.KD_PRO = d.KD_PRO AND b.NOLINE = d.NOLINE
+				where a.status = 'O' AND date(a.TGL) BETWEEN '2013-01-01' and '2014-05-31') b ON b.NOBUKTI = a.NOBUKTI AND b.NOLINE = a.NOLINE
+			SET a.QTY_OST = b.TOT_QTY
+
+
+
+13.	========= Insert Store Procedure =========
+a)	Insert Store Procedure : spKDPROView, 
+		CREATE procedure DBA.spKDPROView(@LOKASI varchar(3),@SRCH varchar(20))
+		begin
+		  --DECLARE @SRCH VARCHAR (20)
+		  --DECLARE @LOKASI VARCHAR (20)
+		  --SET @SRCH = 'VALVE'
+		  --SET @LOKASI = 'TGR'
+		  select distinct a.KD_PRO,
+		    a.NM_PRO,
+		    ISNULL(b.BALANCE_QTY,0) as BALANCE_QTY from
+		    IM_PRODUCT as a left outer join(select* from spMinmaxStok_By_Lokasi_PO(@LOKASI)) as b on a.KD_PRO = b.KD_PRO where
+		    (a.NM_PRO like '%'+@SRCH+'%' or
+		    a.KD_PRO like '%'+@SRCH+'%') order by
+		    a.KD_PRO asc
+		end	
+			
+b)		Insert Store Procedure : spGroupPurch, 
+			Alter procedure DBA.spGroupPurch(@KD_DEPT varchar(3))
+			as
+			begin
+			  --DECLARE @KD_DEPT VARCHAR(3)
+			  --SET @KD_DEPT = 'MKT'
+			  if @KD_DEPT = 'MKT'
+			    begin
+			      select KD_GROUP,NM_GROUP from IM_GROUP where KD_GROUP in( '10','20','30','40','50') 
+			    end
+			  else if @KD_DEPT = 'PPC'
+			      begin
+			        select KD_GROUP,NM_GROUP from IM_GROUP where KD_GROUP in( '10','20','30','40','50','80') 
+			      end
+			    else
+			      begin
+			        select KD_GROUP,NM_GROUP from IM_GROUP where KD_GROUP in( '99') 
+			      end
+			end
+	
+c)	Insert Store Procedure : spPO_PRView, 
+			Alter procedure DBA.spPO_PRView(@SRC varchar(50))
+			begin
+			  select NOBUKTI,TGL from PO_PR_HEADER where((STATUS = 'O') and(NOBUKTI like '%'+@SRC+'%')) order by NOBUKTI asc
+			end
+	
+d)	Insert Store Procedure : spSupplierView, 
+			Alter procedure DBA.spSupplierView(@SRC varchar(50))
+			begin
+			  select KD_PLG_SUP,NM_PLG,ALM_PLG,TELP1,TELP2,PIC_PURCHASE from ARAP_MASTER where
+			    ((TYPE_MODULE = 'AP') and(KD_PLG_SUP like '%'+@SRC+'%') or(NM_PLG like '%'+@SRC+'%')) order by NM_PLG asc
+			end
+
+e)	Diganti dengan spCurrentStock
+
+Insert Store Procedure : spMinmaxStok_By_Lokasi_PO, 
+			ALTER procedure DBA.spMinmaxStok_By_Lokasi_PO(@kd varchar(20))
+			as
+			begin
+			  declare @Tgl_From datetime,
+			  @Tgl_To datetime,
+			  @mmid integer
+			  --@kd varchar(20)
+			  create table #TRANSAKSI(
+			    kd_pro varchar(50) null,
+			    QTY_AWAL decimal(20,2) null,
+			    QTY_MASUK decimal(20,2) null,
+			    QTY_KELUAR decimal(20,2) null,
+			    )
+			  --set @kd = 'TGR'
+			  set @Tgl_From=(select period_trans from im_lokasi where period_trans <= GETDATE(*) and kd_lokasi = @kd)
+			  set @Tgl_To=(GETDATE(*))
+			  insert into #TRANSAKSI
+			    -- ============= AWAL ================= --  
+			    select ISA.KD_PRO,QTY_AWAL=ISNULL(ISA.QTY_1,0),QTY_MASUK=0,QTY_KELUAR=0 from
+			      IM_STOK_AWAL as ISA where
+			      ISA.PERIODE between @Tgl_From and @Tgl_To and
+			      ISA.kd_lokasi = @kd union
+			    select ITD.KD_PRO,QTY_AWAL=0,QTY_MASUK=ISNULL(ITD.QTY,0),QTY_KELUAR=0 from
+			      IM_TRANS_DETAIL as ITD join
+			      IM_TRANS_HEADER as ITH on ITD.KD_LOKASI = @kd and
+			      ITD.NOBUKTI = ITH.NOBUKTI and
+			      ITH.TGL between @Tgl_From and @Tgl_To and
+			      ITH.TIPE_TRANS in( 'PDA','PDB','PDC','PDD','PDE','PDF','MRA','MRB','MRC','MRD','MRN','MRY','KOR+') join
+			      IM_PRODUCT as IP on ITD.KD_PRO = IP.KD_PRO union
+			    select ITD.KD_PRO,QTY_AWAL=0,QTY_MASUK=ISNULL(ITD.QTY,0),QTY_KELUAR=0 from
+			      IM_TRANS_DETAIL as ITD join
+			      IM_TRANS_HEADER as ITH on ITD.NOBUKTI = ITH.NOBUKTI and
+			      ITH.TGL between @Tgl_From and @Tgl_To and
+			      ITH.KD_LOKASI2 = @kd and
+			      ITH.TIPE_TRANS = 'TRAN' join
+			      IM_PRODUCT as IP on ITD.KD_PRO = IP.KD_PRO union
+			    select ITD.KD_PRO,QTY_AWAL=0,QTY_MASUK=0,QTY_KELUAR=ISNULL(ITD.QTY,0) from
+			      IM_TRANS_DETAIL as ITD join
+			      IM_TRANS_HEADER as ITH on ITD.NOBUKTI = ITH.NOBUKTI and
+			      ITH.TGL between @Tgl_From and @Tgl_To and
+			      ITH.TIPE_TRANS = 'TRAN' and
+			      ITH.KD_LOKASI = @kd join
+			      IM_PRODUCT as IP on ITD.KD_PRO = IP.KD_PRO union
+			    select ITD.KD_PRO,QTY_AWAL=0,QTY_MASUK=0,QTY_KELUAR=ISNULL(ITD.QTY,0) from
+			      IM_TRANS_DETAIL as ITD join
+			      IM_TRANS_HEADER as ITH on ITD.KD_LOKASI = @kd and
+			      ITD.NOBUKTI = ITH.NOBUKTI and
+			      ITH.TGL between @Tgl_From and @Tgl_To and
+			      ITH.TIPE_TRANS in( 'MRG','MRH','MRI','MRJ','MRK','MRL','MRM','MRS','KOR-') join
+			      IM_PRODUCT as IP on ITD.KD_PRO = IP.KD_PRO union
+			    select ODD.KD_PRO,QTY_AWAL=0,QTY_MASUK=0,QTY_KELUAR=ISNULL(ODD.QTY,0) from
+			      OB_DO_DETAIL as ODD join
+			      OB_DO_HEADER as ODH on ODD.KD_LOKASI = @kd and
+			      ODD.NOBUKTI = ODH.NOBUKTI and
+			      ODH.TGL between @Tgl_From and @Tgl_To join
+			      IM_PRODUCT as IP on ODD.KD_PRO = IP.KD_PRO
+			  select* from
+			    (select KD_PRO,
+			      AWAL=SUM(QTY_AWAL),
+			      MASUK=SUM(QTY_MASUK),
+			      KELUAR=SUM(QTY_KELUAR),
+			      BALANCE_QTY=SUM(QTY_AWAL)+SUM(QTY_MASUK)-SUM(QTY_KELUAR) from
+			      #TRANSAKSI group by KD_PRO) as z where
+			    z.BALANCE_QTY <> 0
+			end	
+
+f)	Insert Store Procedure : spRFQView,
+			CREATE procedure DBA.spRFQView(@SRCH varchar(20))
+			begin
+			  --DECLARE @SRCH VARCHAR (20)
+			  --SET @SRCH = 'RFA-PUR-A5A'
+			  select a.NOBUKTI,a.TGL,a.REFF_PR,a.REFF_CONTACT,a.KD_PLG_SUP,b.NM_PLG from
+			    PO_RFQ_HEADER as a join ARAP_MASTER as b on a.KD_PLG_SUP = b.KD_PLG_SUP where
+			    a.STATUS = 'O' and a.NOBUKTI like '%'+@SRCH+'%'
+			end
+			
+g) Insert Store Procedure : sp_co_list
+		ALTER PROCEDURE "DBA"."sp_co_list"(@DEPTID varchar(10),@USERID varchar(10))
+		as
+		begin
+		  --DECLARE @DEPTID VARCHAR (10)
+		  --DECLARE @USERID VARCHAR (10)
+		  --SET @DEPTID = 'MKT'
+		  --SET @USERID = 'TGR'
+		  if @DEPTID = 'MKT'
+		    begin
+		      select REFF_ORS='',
+		        TGL=null,NM_PLG='',
+		        TTL_DOKUMEN=0 union
+		      select REFF_ORS=OB_CO_HEADER.NOBUKTI,
+		        OB_CO_HEADER.TGL,
+		        ARAP_MASTER.NM_PLG,
+		        OB_CO_HEADER.TTL_DOKUMEN from
+		        OB_CO_HEADER join
+		        --OB_CO_DETAIL on OB_CO_HEADER.NOBUKTI = OB_CO_DETAIL.NOBUKTI and OB_CO_DETAIL.QTY_DO <> 0 join
+		        ARAP_MASTER on OB_CO_HEADER.KD_PLG_SUP = ARAP_MASTER.KD_PLG_SUP where
+		        OB_CO_HEADER.STATUS = 'O' and
+		        OB_CO_HEADER.KD_LOKASI = @USERID
+		    end
+		  else
+		    begin
+		      select REFF_ORS='PSC-'+@DEPTID+'-'+DATEFORMAT(NOW(*),'DDMMYYYY'),
+		        TGL=null,NM_PLG='',
+		        TTL_DOKUMEN=null
+		    end
+		end
+
+14.	//================= Update data ===============
+		SELECT * FROM PO_PR_HEADER 
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+		UPDATE PO_PR_HEADER SET STATUS = 'C'
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+		
+		SELECT * FROM PO_RFQ_HEADER 
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+		UPDATE PO_RFQ_HEADER SET STATUS = 'C'
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+		
+		SELECT * FROM PO_PO_HEADER 
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+		UPDATE PO_PO_HEADER SET STATUS = 'C'
+		WHERE status = 'O' AND DATE(TGL) BETWEEN '2001-01-01' AND '2012-12-31'
+		
+15. // =============== STEP BY STEP MR ====================
+
+		UPDATE IM_REQ_DETAIL a JOIN
+		(SELECT PID=NOREQ+ right('0000' + convert(varchar(4), NOLINE),4), NOREQ, NOLINE FROM IM_REQ_DETAIL 
+		GROUP BY NOREQ, NOLINE) b ON b.NOREQ = a.NOREQ AND b.NOLINE = a.NOLINE
+		SET a.PID = b.PID
+
+
+REPORT 

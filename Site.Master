@@ -1,0 +1,67 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.master.vb" Inherits="ERP.Site" %>
+<%@ Register Assembly="DevExpress.Web.v12.1, Version=12.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxPanel" TagPrefix="dx" %>
+<%@ Register Assembly="DevExpress.Web.v12.1, Version=12.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web.ASPxMenu" TagPrefix="dx" %>
+<%@ Register assembly="DevExpress.Web.ASPxEditors.v12.1, Version=12.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web.ASPxEditors" tagprefix="dx" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title></title>
+    <link href="~/Styles/Site.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        .style1
+        {
+            width: 1219px;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server" style=" width:100%">
+    <div class="page">
+        <div class="header">
+        </div>
+        <asp:Panel runat="server" ID="DxMenu" Visible="false">
+        <div class="dxmenu">
+        <table id="Table1" runat="server" width="100%" border="0">
+            <tr>
+                <td align="right" class="style1">Hello, <strong><%= Session("NM_User")%></strong></td>
+                <td align="left">
+                <dx:ASPxMenu ID="Menu" runat="server" 
+                        ShowPopOutImages="True" Theme="Default" style="margin-left: 0px"><Items><dx:MenuItem Text="     Options     " ><Items><dx:MenuItem Text=" Menu ERP " NavigateUrl="~/ERPUserMenu.aspx"></dx:MenuItem><dx:MenuItem Text=" Log Out " NavigateUrl="~/ERPLogout.aspx" ></dx:MenuItem></Items></dx:MenuItem></Items></dx:ASPxMenu>
+                </td>
+            </tr>
+        </table>   
+    </div>
+    </asp:Panel>
+        <div class="main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <div class="clear">
+        </div>
+        <div class="footer">
+            <dx:ASPxHyperLink ID="ASPxHyperLink1" runat="server" Text="ERP System Application" 
+                Theme="BlackGlass" Font-Underline="False" Font-Size="Small" 
+                ForeColor="Black" />
+                <br />
+            <dx:ASPxLabel ID="ASPxLabel1" runat="server" Font-Size="Small" 
+            ForeColor="Black" Text="Copyright © 2022" Theme="BlackGlass">
+            </dx:ASPxLabel>
+            &nbsp;
+            <dx:ASPxHyperLink ID="ASPxHyperLink3" runat="server" Font-Size="Small" 
+                ForeColor="Black" Text="PT. STAINLESS PRIMA PIPE" 
+                Theme="BlackGlass" Font-Underline="False">
+            </dx:ASPxHyperLink>
+            &nbsp;
+            <dx:ASPxLabel ID="ASPxLabel2" runat="server" Font-Size="Small" 
+                ForeColor="Black" Text="All Rights Reserved" Theme="BlackGlass">
+            </dx:ASPxLabel>
+            <br />
+            <br />
+        </div>
+    </div>
+    </form>
+</body>
+</html>

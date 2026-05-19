@@ -1,0 +1,97 @@
+﻿------ Build started: Project: ERP, Configuration: Debug Any CPU ------
+C:\inetpub\wwwroot\ERP\ACC\EntryReqHargaACCFrm.aspx.vb(95) : warning BC42024: Unused local variable: 'tgl_harga'.
+C:\inetpub\wwwroot\ERP\ACC\EntryReqHargaACCFrm.aspx.vb(149) : warning BC42104: Variable 'TIPE_BELI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\ACC\EntryReqHargaACCFrm.aspx.vb(367) : warning BC42104: Variable 'strVal' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Dev\AxConXARAPConax.aspx.vb(143) : warning BC42104: Variable 'NHARITEMPOAX' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Dev\EntryPDE_Bin.aspx.vb(675) : warning BC42024: Unused local variable: 'IDBIN'.
+C:\inetpub\wwwroot\ERP\Dev\EntryPDE_Bin.aspx.vb(676) : warning BC42024: Unused local variable: 'IDDwh'.
+C:\inetpub\wwwroot\ERP\Fin\AlokasiRVFrm.aspx.vb(102) : warning BC42024: Unused local variable: 'RVID1'.
+C:\inetpub\wwwroot\ERP\Fin\AlokasiRVFrm.aspx.vb(108) : warning BC42104: Variable 'RVID' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\AlokasiRVFrm.aspx.vb(298) : warning BC42104: Variable 'RVID' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\AlokasiRVFrm.aspx.vb(313) : warning BC42104: Variable 'Description' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\CNFrm.aspx.vb(165) : warning BC42104: Variable 'IdxSales' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\CNFrm.aspx.vb(377) : warning BC42104: Variable 'IdxSales' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\DNFrm.aspx.vb(166) : warning BC42104: Variable 'IdxSales' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\DNFrm.aspx.vb(364) : warning BC42104: Variable 'IdxSales' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\EntryFakturPajakFrm.aspx.vb(168) : warning BC42024: Unused local variable: 'Qry'.
+C:\inetpub\wwwroot\ERP\Fin\KalenderFinFrm.aspx.vb(88) : warning BC42104: Variable 'Hari' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\PopUp\PopUpTTFBatalFinFrm.aspx.vb(56) : warning BC42104: Variable 'Kesalahan' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\PopUp\PopUpTTFBatalTaxFrm.aspx.vb(30) : warning BC42104: Variable 'Kesalahan' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\RequestPVFrm.aspx.vb(695) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Fin\RequestPVFrm2.aspx.vb(696) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Hrd\ProcessDOMFrm.aspx.vb(127) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryConfirmOrderFrmV2.aspx.vb(1790) : warning BC42104: Variable 'NOREFF' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryConfirmOrderFrmV3.aspx.vb(2001) : warning BC42104: Variable 'NOREFF' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryDNForm.aspx.vb(389) : warning BC42104: Variable 'TIPE' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryDOFORMBIN.aspx.vb(438) : warning BC42024: Unused local variable: 'NOSUB'.
+C:\inetpub\wwwroot\ERP\MKT\EntryDOFORMBIN.aspx.vb(439) : warning BC42024: Unused local variable: 'NOBUKTISUBDN'.
+C:\inetpub\wwwroot\ERP\MKT\EntryDOFORMKitlist2.aspx.vb(486) : warning BC42024: Unused local variable: 'NOSUB'.
+C:\inetpub\wwwroot\ERP\MKT\EntryDOFORMKitlist2.aspx.vb(487) : warning BC42024: Unused local variable: 'NOBUKTISUBDN'.
+C:\inetpub\wwwroot\ERP\MKT\EntryPORFrm.aspx.vb(963) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryPickingNoteMKT.aspx.vb(788) : warning BC42024: Unused local variable: 'TMP_PN'.
+C:\inetpub\wwwroot\ERP\MKT\EntryPickingNote_Bin.aspx.vb(258) : warning BC42024: Unused local variable: 'IDBIN'.
+C:\inetpub\wwwroot\ERP\MKT\EntryPickingNote_Bin.aspx.vb(259) : warning BC42024: Unused local variable: 'IDDwh'.
+C:\inetpub\wwwroot\ERP\MKT\EntryReqHargaMKTFrm.aspx.vb(327) : warning BC42104: Variable 'nobukti' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryReqHargaMKTFrm.aspx.vb(327) : warning BC42104: Variable 'kd_pro' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\EntryReqHargaMKTFrm.aspx.vb(327) : warning BC42104: Variable 'nm_pro' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\MKT\OutstandingOrderRpt.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\MKT\PricelistAndStockAvailableFrm.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\MKT\PricelistAndStockAvailableFrmV2.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(88) : warning BC42024: Unused local variable: 'tgl_harga'.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(194) : warning BC42104: Variable 'ket' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(234) : warning BC42104: Variable 'kd_pro' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(302) : warning BC42104: Variable 'nobukti' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(302) : warning BC42104: Variable 'nm_pro' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\EntryReqHargaPURFrm.aspx.vb(454) : warning BC42104: Variable 'TIPE_BELI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\PRDeptFrm.aspx.vb(164) : warning BC42104: Variable 'LNOBUKTI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\PRDeptFrmMKT.aspx.vb(222) : warning BC42104: Variable 'LNOBUKTI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\PRDeptMKOMFrm.aspx.vb(154) : warning BC42104: Variable 'LNOBUKTI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\PRDeptPPICFrm.aspx.vb(158) : warning BC42104: Variable 'LNOBUKTI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\PURCH\PRFrmAll.aspx.vb(151) : warning BC42104: Variable 'LNOBUKTI' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\EntrySrtJlnSample_Bin.aspx.vb(880) : warning BC42104: Variable 'popUp' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\EntrySrtJlnSample_Bin.aspx.vb(886) : warning BC42104: Variable 'PopUpMessage' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\OutstandingPORMKTRpt.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\Stock\OutstandingPORRpt.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\Stock\ProductionOrderRpt.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSJSampleFrm.aspx.vb(146) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSJSampleFrmBIN.aspx.vb(148) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSJSampleFrm_V1.aspx.vb(154) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSalesFrm.aspx.vb(151) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSalesFrmBIN.aspx.vb(154) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSalesFrm_V1.aspx.vb(196) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\ReturnSalesFrm_v2.aspx.vb(153) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\TransBinFrm.aspx.vb(133) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\TransBinFrm2.aspx.vb(134) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\TransBinFrm_Bin.aspx.vb(175) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\Stock\TransBinFrm_Bin.aspx.vb(445) : warning BC42024: Unused local variable: 'IDBINFrom'.
+C:\inetpub\wwwroot\ERP\Stock\TransBinFrm_Bin.aspx.vb(446) : warning BC42024: Unused local variable: 'IDDwhFrom'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockReceiverBIN.aspx.vb(496) : warning BC42024: Unused local variable: 'IDBIN'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockReceiverBIN.aspx.vb(497) : warning BC42024: Unused local variable: 'IDDwh'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockSender_Bin.aspx.vb(571) : warning BC42024: Unused local variable: 'IDBIN'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockSender_Bin.aspx.vb(572) : warning BC42024: Unused local variable: 'IDDwh'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockSender_BinV1.aspx.vb(589) : warning BC42024: Unused local variable: 'IDBIN'.
+C:\inetpub\wwwroot\ERP\Stock\TransferStockSender_BinV1.aspx.vb(590) : warning BC42024: Unused local variable: 'IDDwh'.
+C:\inetpub\wwwroot\ERP\WIP\EntryBOMNew.aspx.vb(1085) : warning BC42104: Variable 'strVal' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\EntryCostCalculateFrm.aspx.vb(285) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\EntryKdProByReqHarga.aspx.vb(51) : warning BC42104: Variable 'strVal' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\EntryMRFrm.aspx.vb(142) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\EntryMRFrm_Bin.aspx.vb(161) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\EntryMRFrm_V1.aspx.vb(136) : warning BC42104: Variable 'Bln' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\ImportDippExcelFrm.aspx.vb(383) : warning BC40000: 'Public ReadOnly Property HasFile As Boolean' is obsolete: 'Use the UploadedFiles[] property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportDippExcelFrm.aspx.vb(384) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportDippExcelFrm.aspx.vb(385) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportDippExcelFrm.aspx.vb(389) : warning BC40000: 'Public Sub SaveAs(fileName As String)' is obsolete: 'Use the UploadedFiles[].SaveAs method instead.'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(188) : warning BC42104: Variable 'Str' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(189) : warning BC42104: Variable 'Str1' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(190) : warning BC42104: Variable 'Str2' is used before it has been assigned a value. A null reference exception could result at runtime.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(247) : warning BC40000: 'Public ReadOnly Property HasFile As Boolean' is obsolete: 'Use the UploadedFiles[] property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(248) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(249) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm.aspx.vb(253) : warning BC40000: 'Public Sub SaveAs(fileName As String)' is obsolete: 'Use the UploadedFiles[].SaveAs method instead.'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm_V1.aspx.vb(175) : warning BC40000: 'Public ReadOnly Property HasFile As Boolean' is obsolete: 'Use the UploadedFiles[] property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm_V1.aspx.vb(176) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm_V1.aspx.vb(177) : warning BC40000: 'Public ReadOnly Property PostedFile As System.Web.HttpPostedFile' is obsolete: 'Use the UploadedFiles[].PostedFile property'.
+C:\inetpub\wwwroot\ERP\WIP\ImportExcelFrm_V1.aspx.vb(181) : warning BC40000: 'Public Sub SaveAs(fileName As String)' is obsolete: 'Use the UploadedFiles[].SaveAs method instead.'.
+C:\inetpub\wwwroot\ERP\WIP\MsProductBySubGroupCategoryRpt.aspx.vb(7) : warning BC40056: Namespace or type specified in the Imports 'DevExpress.XtraGrid.Views.Base' doesn't contain any public member or cannot be found. Make sure the namespace or the type is defined and contains at least one public member. Make sure the imported element name doesn't use any aliases.
+  ERP -> C:\inetpub\wwwroot\ERP\bin\ERP.dll
+========== Build: 1 succeeded or up-to-date, 0 failed, 0 skipped ==========
